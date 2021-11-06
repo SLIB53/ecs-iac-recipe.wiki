@@ -44,7 +44,7 @@ end
 begin
         ./app
 
-        docker build -t local/generic-uat:latest .
+        docker build -t generic-uat:latest .
 
         ..
 end
