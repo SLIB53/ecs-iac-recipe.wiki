@@ -39,36 +39,31 @@ end
 ### Fish
 
 ```fish
-## Build & Deploy
-
-### Fish
-
-```fish
 # Build
 
 begin
-    ./app
+        ./app
 
-    pack build my-service --builder paketobuildpacks/builder:base
+        docker build -t local/generic-uat:latest .
 
-    ..
+        ..
 end
 
 # Deploy
 
 begin
-    ./infra
+        ./infra
 
-    ## create infrastructure
+        ## create infrastructure
 
-    terraform init
-    terraform apply -auto-approve
+        terraform init
+        terraform apply -auto-approve
 
-    ## push image
+        ## push image
 
-    docker tag my-service:latest (terraform output -raw my_service_repository_url):latest    
-    docker push (terraform output -raw my_service_repository_url):latest    
+        docker tag generic-uat:latest (terraform output -raw generic_uat_repository_url):latest    
+        docker push (terraform output -raw generic_uat_repository_url):latest    
 
-    ..
+        ..
 end
 ```
